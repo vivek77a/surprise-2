@@ -13,35 +13,29 @@ body{
     overflow:hidden;
 }
 
-/* HEARTS RAIN */
+/* HEART RAIN */
 .heart{
     position:fixed;
     top:-10px;
     font-size:20px;
     animation:fall linear forwards;
 }
-
 @keyframes fall{
-    to{
-        transform:translateY(110vh);
-        opacity:0;
-    }
+    to{transform:translateY(110vh);opacity:0;}
 }
 
+/* PAGES */
 .page{
     display:none;
     height:100vh;
     justify-content:center;
     align-items:center;
     flex-direction:column;
+    position:relative;
 }
-
 .active{display:flex;}
 
-h1,h2,p{
-    color:#ff1493;
-    text-shadow:0 0 10px rgba(255,20,147,0.3);
-}
+h1,h2,p{color:#ff1493;}
 
 button{
     padding:12px 30px;
@@ -52,44 +46,66 @@ button{
     background:linear-gradient(45deg,#ff4da6,#ff1493);
     color:white;
     cursor:pointer;
-    transition:0.3s;
+    transition:0.2s;
 }
-
 button:hover{transform:scale(1.1);}
 
 .flexRow{
     display:flex;
     gap:20px;
+    justify-content:center;
+    align-items:center;
 }
+
+/* FAST RUN BUTTON */
+.runBtn{position:absolute;}
 
 /* CONFETTI */
 .confetti{
     position:fixed;
     width:8px;
     height:8px;
-    background:red;
     top:0;
     animation:confettiFall 3s linear forwards;
 }
-
 @keyframes confettiFall{
-    to{
-        transform:translateY(100vh) rotate(720deg);
-        opacity:0;
-    }
+    to{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+
+/* GIF */
+.mainGif{
+    width:220px;
+    margin-bottom:15px;
+}
+
+/* LETTER GRID */
+.letter-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.letter-box{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    padding:25px;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+    animation:float 4s infinite ease-in-out;
+}
+@keyframes float{
+    50%{transform:translateY(-10px);}
 }
 
 /* ENVELOPE */
 .envelope{
-    width:250px;
-    height:150px;
+    width:260px;
+    height:160px;
     background:#ff4da6;
     position:relative;
-    border-radius:8px;
+    border-radius:10px;
     cursor:pointer;
     margin-bottom:20px;
 }
-
 .flap{
     position:absolute;
     width:100%;
@@ -99,54 +115,35 @@ button:hover{transform:scale(1.1);}
     transition:0.6s;
     transform-origin:top;
 }
-
-.open .flap{
-    transform:rotateX(180deg);
-}
+.open .flap{transform:rotateX(180deg);}
 
 .letter{
     position:absolute;
     width:90%;
-    height:80%;
     background:white;
     top:10%;
     left:5%;
-    border-radius:5px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-weight:bold;
-    color:#ff1493;
+    border-radius:8px;
+    padding:10px;
+    text-align:center;
     transition:0.6s;
 }
+.open .letter{transform:translateY(-130px);}
 
-.open .letter{
-    transform:translateY(-120px);
+.photoGallery{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:10px;
 }
-
-/* Floating Letters */
-.letter-box{
-    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
-    padding:25px;
-    border-radius:20px;
-    cursor:pointer;
-    animation:float 4s infinite ease-in-out;
-    color:white;
-}
-
-@keyframes float{
-    50%{transform:translateY(-12px);}
-}
-
-.letter-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
+.photoGallery img{
+    width:70px;
+    border-radius:8px;
 }
 
 .returnBtn{
-    padding:14px 35px;
-    border-radius:40px;
+    padding:12px 30px;
+    border-radius:30px;
     background:white;
     color:#ff1493;
     font-weight:bold;
@@ -158,41 +155,45 @@ button:hover{transform:scale(1.1);}
 
 <!-- PAGE 1 -->
 <div class="page active" id="page1">
+    <img src="page1.gif" class="mainGif">
     <h1>I have something for you 💕</h1>
-    <h2>Do you wanna see??</h2>
     <div class="flexRow">
-        <button onclick="startLove()">YES</button>
-        <button onclick="showPage('page3')">NO</button>
+        <button onclick="goPage('page4')">YES</button>
+        <button onclick="goPage('page3')">NO</button>
     </div>
 </div>
 
 <!-- PAGE 3 -->
 <div class="page" id="page3">
+    <img src="cry.gif" class="mainGif">
     <h1>Pliijj naa Bubbu 🥺💖</h1>
-    <button onclick="showPage('page1')">Try Again</button>
+    <button onclick="goPage('page1')">Try Again</button>
 </div>
 
 <!-- PAGE 4 -->
 <div class="page" id="page4">
+    <img src="happy.gif" class="mainGif">
     <h1>Yeyeye Bubbu 😋💗</h1>
     <div class="flexRow">
-        <button onclick="showPage('page6')">NEXT</button>
-        <button id="moveBtn">NOI NEXT</button>
+        <button onclick="goPage('page6')">NEXT</button>
+        <button id="moveBtn" class="runBtn">NOI NEXT</button>
     </div>
 </div>
 
 <!-- PAGE 6 -->
 <div class="page" id="page6">
+    <img src="proposal.gif" class="mainGif">
     <h1>Will you be my Valentine? 💖</h1>
     <div class="flexRow">
-        <button onclick="acceptLove()">YES</button>
-        <button id="moveBtn2">NO</button>
+        <button onclick="finalYes()">YES</button>
+        <button id="moveBtn2" class="runBtn">NO</button>
     </div>
 </div>
 
-<!-- LETTERS PAGE -->
+<!-- LETTER PAGE -->
 <div class="page" id="page8">
-    <h1>7 Days of Love for Bubbu 💌</h1>
+    <img src="letters.gif" class="mainGif">
+    <h1>7 Days of Love 💌</h1>
     <div class="letter-grid">
         <div class="letter-box" onclick="openEnvelope('Rose Day 🌹')">Rose Day</div>
         <div class="letter-box" onclick="openEnvelope('Chocolate Day 🍫')">Chocolate Day</div>
@@ -208,15 +209,22 @@ button:hover{transform:scale(1.1);}
 <div class="page" id="envelopePage">
     <div class="envelope" onclick="this.classList.toggle('open')">
         <div class="flap"></div>
-        <div class="letter" id="insideLetter">For Bubbu 💌</div>
+        <div class="letter">
+            <div id="letterContent"></div>
+            <div class="photoGallery">
+                <img src="photo1.jpg">
+                <img src="photo2.jpg">
+                <img src="photo3.jpg">
+            </div>
+        </div>
     </div>
-    <button class="returnBtn" onclick="showPage('page8')">Back 💌</button>
+    <button class="returnBtn" onclick="goPage('page8')">Back 💌</button>
 </div>
 
 <script>
 
 /* PAGE SWITCH */
-function showPage(id){
+function goPage(id){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
     document.getElementById(id).classList.add('active');
 }
@@ -235,7 +243,7 @@ setInterval(createHeart,300);
 
 /* CONFETTI */
 function confettiBlast(){
-    for(let i=0;i<100;i++){
+    for(let i=0;i<120;i++){
         const conf=document.createElement("div");
         conf.className="confetti";
         conf.style.left=Math.random()*100+"vw";
@@ -245,31 +253,27 @@ function confettiBlast(){
     }
 }
 
-/* START FLOW */
-function startLove(){
-    showPage("page4");
-}
-
-/* ACCEPT LOVE */
-function acceptLove(){
+/* FINAL YES */
+function finalYes(){
     confettiBlast();
-    setTimeout(()=>showPage("page8"),2000);
+    setTimeout(()=>goPage('page8'),2000);
 }
 
-/* MOVING NO BUTTON */
-document.addEventListener("mouseover",function(e){
-    if(e.target.id=="moveBtn"||e.target.id=="moveBtn2"){
-        e.target.style.position="relative";
-        e.target.style.left=Math.random()*100-50+"px";
-        e.target.style.top=Math.random()*50-25+"px";
-    }
-});
+/* FAST RUN BUTTON */
+function makeRun(btn){
+    btn.style.left=Math.random()*80+"vw";
+    btn.style.top=Math.random()*80+"vh";
+}
+document.getElementById("moveBtn").onmouseover=function(){makeRun(this);}
+document.getElementById("moveBtn2").onmouseover=function(){makeRun(this);}
 
-/* ENVELOPE */
+/* ENVELOPE TEXT */
 function openEnvelope(title){
-    showPage("envelopePage");
-    document.getElementById("insideLetter").innerText=
-    title + "\n\nYou are my happiness, my peace, my forever love Bubbu 💖";
+    goPage('envelopePage');
+    document.getElementById("letterContent").innerHTML=
+    "<h3>"+title+"</h3>"+
+    "<p>You are my happiness, my peace, my forever love Bubbu 💖</p>"+
+    "<p>Every moment with you feels magical and special.</p>";
 }
 
 </script>
